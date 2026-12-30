@@ -1,0 +1,333 @@
+[
+  {
+    "case": "1_normal_road",
+    "expected_class": "NO_ROAD_DEFECT",
+    "expected_severity": "n/a",
+    "legacy": {
+      "fine_category": "open manhole",
+      "severity": "high",
+      "confidence": 0.404,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "NO_ROAD_DEFECT",
+      "defect_presence_confidence": 0.9353,
+      "fine_category": "no_road_defect",
+      "category_confidence": 0.9353,
+      "severity": "pending",
+      "severity_source": "not_applicable_no_defect",
+      "severity_evidence": {
+        "label": "NOT_APPLICABLE"
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": false
+    }
+  },
+  {
+    "case": "2_clean_asphalt",
+    "expected_class": "NO_ROAD_DEFECT",
+    "expected_severity": "n/a",
+    "legacy": {
+      "fine_category": "open manhole",
+      "severity": "high",
+      "confidence": 0.3852,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "NO_ROAD_DEFECT",
+      "defect_presence_confidence": 0.9759,
+      "fine_category": "no_road_defect",
+      "category_confidence": 0.9759,
+      "severity": "pending",
+      "severity_source": "not_applicable_no_defect",
+      "severity_evidence": {
+        "label": "NOT_APPLICABLE"
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": false
+    }
+  },
+  {
+    "case": "3_road_with_shadows",
+    "expected_class": "NO_ROAD_DEFECT",
+    "expected_severity": "n/a",
+    "legacy": {
+      "fine_category": "open manhole",
+      "severity": "high",
+      "confidence": 0.4282,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "NO_ROAD_DEFECT",
+      "defect_presence_confidence": 0.7074,
+      "fine_category": "no_road_defect",
+      "category_confidence": 0.7074,
+      "severity": "pending",
+      "severity_source": "not_applicable_no_defect",
+      "severity_evidence": {
+        "label": "NOT_APPLICABLE"
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": false
+    }
+  },
+  {
+    "case": "4_road_with_markings",
+    "expected_class": "NO_ROAD_DEFECT",
+    "expected_severity": "n/a",
+    "legacy": {
+      "fine_category": "waterlogging",
+      "severity": "high",
+      "confidence": 0.8245,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "NO_ROAD_DEFECT",
+      "defect_presence_confidence": 0.984,
+      "fine_category": "no_road_defect",
+      "category_confidence": 0.984,
+      "severity": "pending",
+      "severity_source": "not_applicable_no_defect",
+      "severity_evidence": {
+        "label": "NOT_APPLICABLE"
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": false
+    }
+  },
+  {
+    "case": "5_repaired_normal_road",
+    "expected_class": "NO_ROAD_DEFECT",
+    "expected_severity": "n/a",
+    "legacy": {
+      "fine_category": "waterlogging",
+      "severity": "high",
+      "confidence": 0.81,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "NO_ROAD_DEFECT",
+      "defect_presence_confidence": 0.832,
+      "fine_category": "no_road_defect",
+      "category_confidence": 0.832,
+      "severity": "pending",
+      "severity_source": "not_applicable_no_defect",
+      "severity_evidence": {
+        "label": "NOT_APPLICABLE"
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": false
+    }
+  },
+  {
+    "case": "6_small_pothole",
+    "expected_class": "POTHOLE",
+    "expected_severity": "low",
+    "legacy": {
+      "fine_category": "road crack",
+      "severity": "medium",
+      "confidence": 0.7993,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "ROAD_DEFECT_PRESENT",
+      "defect_presence_confidence": 0.9959,
+      "fine_category": "pothole",
+      "category_confidence": 0.9391,
+      "severity": "low",
+      "severity_source": "visual_relative_area_heuristic_pending_verified_labels",
+      "severity_evidence": {
+        "label": "LOW",
+        "relative_defect_area_pct": 0.11,
+        "largest_region_pct": 0.11,
+        "note": "Estimated from relative visible road-depression area (NOT real-world cm depth). Pending human-verified severity labels; officer assessment is authoritative."
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": true
+    }
+  },
+  {
+    "case": "7_medium_pothole",
+    "expected_class": "POTHOLE",
+    "expected_severity": "medium",
+    "legacy": {
+      "fine_category": "waterlogging",
+      "severity": "high",
+      "confidence": 0.3795,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "ROAD_DEFECT_PRESENT",
+      "defect_presence_confidence": 0.9938,
+      "fine_category": "pothole",
+      "category_confidence": 0.9911,
+      "severity": "high",
+      "severity_source": "visual_relative_area_heuristic_pending_verified_labels",
+      "severity_evidence": {
+        "label": "HIGH",
+        "relative_defect_area_pct": 7.31,
+        "largest_region_pct": 2.72,
+        "note": "Estimated from relative visible road-depression area (NOT real-world cm depth). Pending human-verified severity labels; officer assessment is authoritative."
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": true
+    }
+  },
+  {
+    "case": "8_large_pothole",
+    "expected_class": "POTHOLE",
+    "expected_severity": "high",
+    "legacy": {
+      "fine_category": "pothole",
+      "severity": "high",
+      "confidence": 0.5955,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "ROAD_DEFECT_PRESENT",
+      "defect_presence_confidence": 0.8798,
+      "fine_category": "pothole",
+      "category_confidence": 0.7405,
+      "severity": "high",
+      "severity_source": "visual_relative_area_heuristic_pending_verified_labels",
+      "severity_evidence": {
+        "label": "HIGH",
+        "relative_defect_area_pct": 26.59,
+        "largest_region_pct": 23.21,
+        "note": "Estimated from relative visible road-depression area (NOT real-world cm depth). Pending human-verified severity labels; officer assessment is authoritative."
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": true
+    }
+  },
+  {
+    "case": "9_minor_road_crack",
+    "expected_class": "ROAD_CRACK",
+    "expected_severity": "low",
+    "legacy": {
+      "fine_category": "road crack",
+      "severity": "medium",
+      "confidence": 0.4829,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "ROAD_DEFECT_PRESENT",
+      "defect_presence_confidence": 0.999,
+      "fine_category": "road_crack",
+      "category_confidence": 0.9878,
+      "severity": "low",
+      "severity_source": "visual_relative_area_heuristic_pending_verified_labels",
+      "severity_evidence": {
+        "label": "LOW",
+        "crack_density_pct": 0.43,
+        "edge_density_pct": 18.37,
+        "note": "Estimated from visible crack density in road region (NOT measured width/depth). Pending human-verified severity labels; officer assessment is authoritative."
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": true
+    }
+  },
+  {
+    "case": "10_moderate_road_crack",
+    "expected_class": "ROAD_CRACK",
+    "expected_severity": "medium",
+    "legacy": {
+      "fine_category": "road crack",
+      "severity": "medium",
+      "confidence": 0.6319,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "ROAD_DEFECT_PRESENT",
+      "defect_presence_confidence": 0.9999,
+      "fine_category": "road_crack",
+      "category_confidence": 0.983,
+      "severity": "medium",
+      "severity_source": "visual_relative_area_heuristic_pending_verified_labels",
+      "severity_evidence": {
+        "label": "MEDIUM",
+        "crack_density_pct": 2.34,
+        "edge_density_pct": 23.3,
+        "note": "Estimated from visible crack density in road region (NOT measured width/depth). Pending human-verified severity labels; officer assessment is authoritative."
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": true
+    }
+  },
+  {
+    "case": "11_extensive_road_crack",
+    "expected_class": "ROAD_CRACK",
+    "expected_severity": "high",
+    "legacy": {
+      "fine_category": "pothole",
+      "severity": "pending",
+      "confidence": 0.3133,
+      "is_civic_issue": false
+    },
+    "v06": {
+      "defect_presence_status": "ROAD_DEFECT_PRESENT",
+      "defect_presence_confidence": 0.9974,
+      "fine_category": "road_crack",
+      "category_confidence": 0.9854,
+      "severity": "high",
+      "severity_source": "visual_relative_area_heuristic_pending_verified_labels",
+      "severity_evidence": {
+        "label": "HIGH",
+        "crack_density_pct": 5.3,
+        "edge_density_pct": 17.36,
+        "note": "Estimated from visible crack density in road region (NOT measured width/depth). Pending human-verified severity labels; officer assessment is authoritative."
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": true
+    }
+  },
+  {
+    "case": "12_unrelated_photo",
+    "expected_class": "NO_ROAD_ISSUE",
+    "expected_severity": "n/a",
+    "legacy": {
+      "fine_category": "waterlogging",
+      "severity": "high",
+      "confidence": 0.7396,
+      "is_civic_issue": true
+    },
+    "v06": {
+      "defect_presence_status": "NO_ROAD_DEFECT",
+      "defect_presence_confidence": 0.9621,
+      "fine_category": "other_unsupported",
+      "category_confidence": 0.9621,
+      "severity": "pending",
+      "severity_source": "not_applicable_no_defect",
+      "severity_evidence": {
+        "label": "NOT_APPLICABLE"
+      },
+      "uncertainty_status": "CONFIDENT",
+      "is_civic_issue": false
+    }
+  },
+  {
+    "case": "13_blurry_photo",
+    "expected_class": "UNCERTAIN",
+    "expected_severity": "pending",
+    "legacy": {
+      "fine_category": "open manhole",
+      "severity": "pending",
+      "confidence": 0.444,
+      "is_civic_issue": false
+    },
+    "v06": {
+      "defect_presence_status": "UNCERTAIN",
+      "defect_presence_confidence": 0.0281,
+      "fine_category": "uncertain_image",
+      "category_confidence": 0.581,
+      "severity": "pending",
+      "severity_source": "uncertain_poor_image_quality",
+      "severity_evidence": {
+        "label": "UNCERTAIN",
+        "note": "Image quality too blurry/dark to grade relative defect size reliably."
+      },
+      "uncertainty_status": "LOW_QUALITY_IMAGE",
+      "is_civic_issue": false
+    }
+  }
+]

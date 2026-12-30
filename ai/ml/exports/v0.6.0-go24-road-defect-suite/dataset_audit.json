@@ -1,0 +1,50 @@
+{
+  "generated_utc": "2026-12-30T06:15:21.527418+00:00",
+  "classes": [
+    "no_road_defect",
+    "pothole",
+    "road_crack",
+    "road_surface_damage",
+    "garbage",
+    "other_unsupported"
+  ],
+  "zero_sha256_leakage": true,
+  "duplicates_dropped": 12,
+  "missing_files_skipped": 0,
+  "counts": {
+    "train": {
+      "total": 2986,
+      "by_class": {
+        "no_road_defect": 1000,
+        "pothole": 741,
+        "road_crack": 145,
+        "road_surface_damage": 128,
+        "garbage": 751,
+        "other_unsupported": 221
+      }
+    },
+    "val": {
+      "total": 483,
+      "by_class": {
+        "no_road_defect": 214,
+        "pothole": 130,
+        "road_crack": 31,
+        "road_surface_damage": 27,
+        "garbage": 33,
+        "other_unsupported": 48
+      }
+    },
+    "test": {
+      "total": 508,
+      "by_class": {
+        "no_road_defect": 214,
+        "pothole": 145,
+        "road_crack": 31,
+        "road_surface_damage": 27,
+        "garbage": 43,
+        "other_unsupported": 48
+      }
+    }
+  },
+  "severity_label_note": "0 human-verified LOW/MEDIUM/HIGH severity labels exist on disk (only 2 UNVERIFIED_AI SMALL potholes in severity_distribution.csv). Therefore severity is NOT trained as a fake supervised head."
+}

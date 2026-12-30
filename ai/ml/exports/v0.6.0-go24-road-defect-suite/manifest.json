@@ -1,0 +1,237 @@
+{
+  "version": "v0.6.0-go24-road-defect-suite",
+  "selected_candidate": "mlp_384_a0.1",
+  "arch": "mobilenetv2_mlp_384_a0.1",
+  "backbone": "onnxmodelzoo/mobilenetv2-12 (Apache-2.0)",
+  "backbone_sha256": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+  "onnx_filename": "model.onnx",
+  "onnx_sha256": "9c21e3bb3c2b0fc6f7f3ff2342602c106a2ca059131908740484c7275ce0afa6",
+  "onnx_size_mb": 10.83,
+  "labels": [
+    "no_road_defect",
+    "pothole",
+    "road_crack",
+    "road_surface_damage",
+    "garbage",
+    "other_unsupported"
+  ],
+  "defect_indices": [
+    1,
+    2,
+    3
+  ],
+  "civic_indices": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "preprocessing": {
+    "resize_short_side": 256,
+    "crop_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "backend_max_side_px": 1600,
+    "backend_jpeg_quality": 80
+  },
+  "temperature": 1.5454,
+  "thresholds": {
+    "defect_presence_threshold": 0.47,
+    "accept_confidence": 0.55,
+    "uncertain_confidence": 0.4
+  },
+  "severity_policy": "Independent visual relative-damage estimator (LOW/MEDIUM/HIGH/UNCERTAIN) marked heuristic pending human-verified severity ground truth (0 verified labels exist on disk).",
+  "exact_tensor_parity_max_diff": 2.86e-06,
+  "cpu_latency_ms": {
+    "avg": 11.94,
+    "p95": 14.85
+  },
+  "trained_at": "2026-12-30T06:49:01.709303+00:00",
+  "test_metrics": {
+    "accuracy": 0.8799,
+    "balanced_accuracy": 0.774,
+    "macro_f1": 0.7821,
+    "weighted_f1": 0.8789,
+    "per_class": {
+      "no_road_defect": {
+        "precision": 0.9668,
+        "recall": 0.9533,
+        "f1": 0.96,
+        "support": 214
+      },
+      "pothole": {
+        "precision": 0.8782,
+        "recall": 0.9448,
+        "f1": 0.9103,
+        "support": 145
+      },
+      "road_crack": {
+        "precision": 0.7143,
+        "recall": 0.6452,
+        "f1": 0.678,
+        "support": 31
+      },
+      "road_surface_damage": {
+        "precision": 0.5185,
+        "recall": 0.5185,
+        "f1": 0.5185,
+        "support": 27
+      },
+      "garbage": {
+        "precision": 0.8095,
+        "recall": 0.7907,
+        "f1": 0.8,
+        "support": 43
+      },
+      "other_unsupported": {
+        "precision": 0.8636,
+        "recall": 0.7917,
+        "f1": 0.8261,
+        "support": 48
+      }
+    },
+    "confusion_matrix": [
+      [
+        204,
+        2,
+        0,
+        2,
+        1,
+        5
+      ],
+      [
+        1,
+        137,
+        0,
+        1,
+        5,
+        1
+      ],
+      [
+        0,
+        3,
+        20,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        7,
+        14,
+        0,
+        0
+      ],
+      [
+        1,
+        6,
+        0,
+        2,
+        34,
+        0
+      ],
+      [
+        5,
+        2,
+        1,
+        0,
+        2,
+        38
+      ]
+    ],
+    "calibration": {
+      "temperature": 1.5454,
+      "ece_before": 0.0563,
+      "ece_after": 0.0338,
+      "brier_before": 0.1888,
+      "brier_after": 0.1771,
+      "reliability_bins_after": [
+        {
+          "range": [
+            0.3,
+            0.4
+          ],
+          "count": 12,
+          "accuracy": 0.4167,
+          "confidence": 0.3649
+        },
+        {
+          "range": [
+            0.4,
+            0.5
+          ],
+          "count": 14,
+          "accuracy": 0.5714,
+          "confidence": 0.471
+        },
+        {
+          "range": [
+            0.5,
+            0.6
+          ],
+          "count": 25,
+          "accuracy": 0.64,
+          "confidence": 0.545
+        },
+        {
+          "range": [
+            0.6,
+            0.7
+          ],
+          "count": 25,
+          "accuracy": 0.6,
+          "confidence": 0.6608
+        },
+        {
+          "range": [
+            0.7,
+            0.8
+          ],
+          "count": 31,
+          "accuracy": 0.5806,
+          "confidence": 0.7504
+        },
+        {
+          "range": [
+            0.8,
+            0.9
+          ],
+          "count": 57,
+          "accuracy": 0.807,
+          "confidence": 0.8501
+        },
+        {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "count": 344,
+          "accuracy": 0.9855,
+          "confidence": 0.9752
+        }
+      ]
+    },
+    "road_defect_presence": {
+      "threshold": 0.47,
+      "roc_auc": 0.9911,
+      "pr_auc": 0.9899,
+      "normal_road_specificity": 0.972,
+      "normal_road_fpr": 0.028,
+      "normal_road_false_positives": "6/214",
+      "defect_precision": 0.9559,
+      "defect_recall": 0.9606,
+      "defect_fnr": 0.0394,
+      "defect_detected": "195/203"
+    },
+    "val_macro_f1": 0.7857
+  }
+}

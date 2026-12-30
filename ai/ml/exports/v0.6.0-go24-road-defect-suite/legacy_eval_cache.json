@@ -1,0 +1,9 @@
+{
+  "model": "civic_issue_model.joblib (active production ensemble)",
+  "accuracy": 0.2421,
+  "macro_f1": 0.2533,
+  "normal_road_predicted_no_defect": "0/214 (0.00% — no normal-road class exists)",
+  "normal_road_mapped_to_other_unsupported": 0.8785,
+  "avg_latency_ms": 188.34,
+  "low_severity_capability": "0% (hard-coded pothole->HIGH, broken road->HIGH, road crack->MEDIUM, garbage->MEDIUM)"
+}
