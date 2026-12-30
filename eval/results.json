@@ -1,0 +1,72 @@
+{
+  "timestamp": "2026-11-18 07:04:29Z",
+  "provider": "FakeAIProvider",
+  "model_version": "fake-vision-v1",
+  "total_evaluated": 4,
+  "category_accuracy": 50.0,
+  "severity_accuracy": 50.0,
+  "synthetic_detection_accuracy": 75.0,
+  "avg_latency_ms": 0.0,
+  "results": [
+    {
+      "item": "sample_pothole_01.jpg",
+      "claimed_category": "pothole",
+      "ground_truth_category": "pothole",
+      "predicted_category": "pothole",
+      "category_confidence": 0.9,
+      "category_match": true,
+      "ground_truth_severity": "medium",
+      "predicted_severity": "medium",
+      "severity_match": true,
+      "ground_truth_synthetic": false,
+      "predicted_synthetic": false,
+      "synthetic_match": true,
+      "latency_ms": 0.0
+    },
+    {
+      "item": "sample_garbage_02.jpg",
+      "claimed_category": "garbage",
+      "ground_truth_category": "garbage",
+      "predicted_category": "garbage",
+      "category_confidence": 0.9,
+      "category_match": true,
+      "ground_truth_severity": "high",
+      "predicted_severity": "high",
+      "severity_match": true,
+      "ground_truth_synthetic": false,
+      "predicted_synthetic": false,
+      "synthetic_match": true,
+      "latency_ms": 0.0
+    },
+    {
+      "item": "sample_mismatch_03.jpg",
+      "claimed_category": "pothole",
+      "ground_truth_category": "garbage",
+      "predicted_category": "pothole",
+      "category_confidence": 0.9,
+      "category_match": false,
+      "ground_truth_severity": "high",
+      "predicted_severity": "medium",
+      "severity_match": false,
+      "ground_truth_synthetic": false,
+      "predicted_synthetic": false,
+      "synthetic_match": true,
+      "latency_ms": 0.0
+    },
+    {
+      "item": "sample_synthetic_04.jpg",
+      "claimed_category": "pothole",
+      "ground_truth_category": "other",
+      "predicted_category": "pothole",
+      "category_confidence": 0.9,
+      "category_match": false,
+      "ground_truth_severity": "low",
+      "predicted_severity": "medium",
+      "severity_match": false,
+      "ground_truth_synthetic": true,
+      "predicted_synthetic": false,
+      "synthetic_match": false,
+      "latency_ms": 0.0
+    }
+  ]
+}

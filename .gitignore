@@ -1,0 +1,37 @@
+# Secrets & local environment files (NEVER commit!)
+.env
+.env.*
+!.env.example
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Local runtime uploads / mutable storage
+storage/
+storage_legacy/
+data/
+logs/
+*.log
+
+# Large training datasets, nested repos & old experiments (keep only active runtime models!)
+ai/datasets/
+ai/improvement/
+ai/legacy_ai_services/
+ai/ml/data/
+ai/ml/runs/
+ai/ml/contact_sheets/
+ai/ml/exports/*
+!ai/ml/exports/v0.6.0-go24-road-defect-suite/
+!ai/ml/exports/v0.6.0-go24-road-defect-suite/**
+
+# OS noise
+.DS_Store
+Thumbs.db

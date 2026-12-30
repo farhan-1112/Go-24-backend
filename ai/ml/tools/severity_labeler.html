@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go-24 Offline Severity Labeler (CSV)</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #16a34a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 1.5rem; }
+    .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 1rem; }
+    .panel { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 1.25rem; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+    p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn { padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: #fff; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: #475569; }
+    .btn.low { background: #0284c7; border-color: #0369a1; }
+    .btn.med { background: #d97706; border-color: #b45309; }
+    .btn.high { background: #dc2626; border-color: #b91c1c; }
+    .btn.export { background: var(--accent); border-color: #15803d; margin-left: auto; }
+    .viewer { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    img { max-height: 460px; width: 100%; object-fit: contain; background: #020617; border-radius: 10px; border: 1px solid #334155; }
+    input[type="text"], select { background: #0f172a; color: #fff; border: 1px solid #475569; border-radius: 8px; padding: 0.5rem 0.75rem; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h1>Go-24 Offline Severity Labeler (Zero Cloud Upload)</h1>
+      <p>Select local images from your disk, tag severity (1 = Low, 2 = Medium, 3 = High, S = Skip), and export CSV.</p>
+      <div class="controls" style="margin-top: 1rem;">
+        <input id="folderInput" type="file" accept="image/*" multiple webkitdirectory />
+        <select id="categorySelect" aria-label="Default category">
+          <option value="pothole">pothole</option>
+          <option value="garbage">garbage</option>
+          <option value="other">other</option>
+        </select>
+        <button class="btn export" id="exportBtn" type="button">Export CSV (0 labeled)</button>
+      </div>
+    </div>
+
+    <div class="panel viewer" id="stage" hidden>
+      <div class="meta">
+        <span id="fileName">file</span>
+        <span id="progress">0 / 0</span>
+      </div>
+      <img id="previewImg" alt="Current complaint candidate" />
+      <div class="controls">
+        <button class="btn low" data-sev="low" type="button">1: Low</button>
+        <button class="btn med" data-sev="medium" type="button">2: Medium</button>
+        <button class="btn high" data-sev="high" type="button">3: High</button>
+        <button class="btn" data-sev="skip" type="button">S: Skip</button>
+        <button class="btn" id="prevBtn" type="button">&larr; Back</button>
+        <input id="noteInput" type="text" placeholder="Optional note (e.g. waterlogged, blocks lane)" style="flex:1; min-width: 200px;" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const folderInput = document.getElementById("folderInput");
+    const stage = document.getElementById("stage");
+    const previewImg = document.getElementById("previewImg");
+    const fileNameEl = document.getElementById("fileName");
+    const progressEl = document.getElementById("progress");
+    const noteInput = document.getElementById("noteInput");
+    const catSelect = document.getElementById("categorySelect");
+    const exportBtn = document.getElementById("exportBtn");
+    let files = [];
+    let index = 0;
+    let currentUrl = null;
+    const labels = new Map();
+
+    function inferCategory(relPath) {
+      const low = relPath.toLowerCase();
+      if (low.includes("garbage")) return "garbage";
+      if (low.includes("pothole") || low.includes("road") || low.includes("crack")) return "pothole";
+      return catSelect.value;
+    }
+
+    function showCurrent() {
+      if (!files.length) return;
+      index = Math.max(0, Math.min(files.length - 1, index));
+      const f = files[index];
+      const rel = f.webkitRelativePath || f.name;
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = URL.createObjectURL(f);
+      previewImg.src = currentUrl;
+      fileNameEl.textContent = rel;
+      progressEl.textContent = `${index + 1} / ${files.length}`;
+      const existing = labels.get(rel);
+      noteInput.value = existing ? existing.notes : "";
+      exportBtn.textContent = `Export CSV (${labels.size} labeled)`;
+    }
+
+    function record(sev) {
+      if (!files.length) return;
+      const f = files[index];
+      const rel = f.webkitRelativePath || f.name;
+      if (sev !== "skip") {
+        labels.set(rel, {
+          rel_path: rel,
+          category: inferCategory(rel),
+          severity: sev,
+          notes: noteInput.value.trim(),
+        });
+      }
+      if (index < files.length - 1) index += 1;
+      showCurrent();
+    }
+
+    folderInput.addEventListener("change", (e) => {
+      files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
+      index = 0;
+      stage.hidden = files.length === 0;
+      showCurrent();
+    });
+
+    document.querySelectorAll("[data-sev]").forEach((btn) => {
+      btn.addEventListener("click", () => record(btn.dataset.sev));
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (index > 0) { index -= 1; showCurrent(); }
+    });
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === noteInput || stage.hidden) return;
+      if (e.key === "1") record("low");
+      else if (e.key === "2") record("medium");
+      else if (e.key === "3") record("high");
+      else if (e.key.toLowerCase() === "s") record("skip");
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const esc = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
+      const lines = ["rel_path,category,severity,notes"];
+      for (const row of labels.values()) {
+        lines.push([row.rel_path, row.category, row.severity, row.notes].map(esc).join(","));
+      }
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "go24_severity_labels.csv";
+      a.click();
+    });
+  </script>
+</body>
+</html>

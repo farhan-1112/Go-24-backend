@@ -1,0 +1,52 @@
+seed: 42
+
+data:
+  raw_roots:
+    - "Go-24 dataset"
+  optional_extra_roots:
+    - "ml/data/other"
+    - "ml/data/raw_other"
+    - "ml/data/extra_other"
+  real_world_check_dir: "ml/data/real_world_check"
+  unrelated_eval_dir: "ml/data/unrelated_eval"
+  manifest_path: "ml/data/processed/manifest.json"
+  splits_dir: "ml/data/splits"
+  min_short_side_px: 400
+  phash_cluster_threshold: 6
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+preprocessing:
+  resize_short_side: 256
+  crop_size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  backend_max_side_px: 1600
+  backend_jpeg_quality: 80
+
+training:
+  model_candidate: "mobilenet_v3_large"  # mobilenet_v3_small | mobilenet_v3_large | efficientnet_b0 | frozen_logreg
+  batch_size: 32
+  epochs: 18
+  lr: 0.0003
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  class_weighted_loss: true
+
+calibration:
+  default_mismatch_threshold: 0.70
+  target_false_mismatch_rate: 0.03
+  open_set_max_cosine_dist: null  # Tuned optionally on val embeddings
+
+gates:
+  min_test_macro_f1: 0.90
+  min_recall_pothole: 0.88
+  min_recall_garbage: 0.88
+  max_real_world_false_mismatch: 0.03
+  max_ece: 0.08
+  min_unrelated_rejection_rate: 0.95
+  max_cpu_p95_latency_ms: 500.0
+  max_rss_memory_mb: 500.0
+  max_int8_macro_f1_drop: 0.01

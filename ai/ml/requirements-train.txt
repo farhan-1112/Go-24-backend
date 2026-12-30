@@ -1,0 +1,15 @@
+# Training & offline evaluation dependencies ONLY — NEVER include in backend/requirements.txt
+# All libraries listed use permissive OSI licences (BSD-3-Clause, Apache-2.0, MIT, PSF).
+torch>=2.5.0
+torchvision>=0.20.0
+onnx>=1.16.0
+onnxscript>=0.1.0
+onnxruntime>=1.19.0
+scikit-learn>=1.5.0
+scipy>=1.14.0
+numpy>=2.0.0
+pillow>=11.0.0
+imagehash>=4.3.2
+pyyaml>=6.0.2
+tqdm>=4.66.0
+skl2onnx>=1.17.0

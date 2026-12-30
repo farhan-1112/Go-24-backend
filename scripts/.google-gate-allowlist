@@ -1,0 +1,13 @@
+# Legitimate non-Maps Google references & archived baseline documents permitted by Go-24 gate checks.
+# Format: regex matching "<relative_path>:<line_number>: <line>" (case-insensitive)
+^backend/app/services/ai/gemini_provider\.py:
+^backend/app/services/captcha_service\.py:.*reCAPTCHA
+^backend/tests/image_fixtures\.py:.*make:\s*str\s*=\s*"Google"
+^frontend/index\.html:.*fonts\.(googleapis|gstatic)\.com
+^frontend/index\.html:.*Preconnect to Google Fonts
+^docs/Go-24-PRD-v0\.2\.md:
+^docs/Go-24-PRD-v0\.3\.md:
+^prd\.md:
+^frontend/e2e/maps\.spec\.js:
+^scripts/check_no_google_maps\.(sh|ps1):
+^\.google-gate-allowlist:

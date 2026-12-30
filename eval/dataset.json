@@ -1,0 +1,30 @@
+[
+  {
+    "filename": "sample_pothole_01.jpg",
+    "claimed_category": "pothole",
+    "ground_truth_category": "pothole",
+    "ground_truth_severity": "medium",
+    "is_synthetic": false
+  },
+  {
+    "filename": "sample_garbage_02.jpg",
+    "claimed_category": "garbage",
+    "ground_truth_category": "garbage",
+    "ground_truth_severity": "high",
+    "is_synthetic": false
+  },
+  {
+    "filename": "sample_mismatch_03.jpg",
+    "claimed_category": "pothole",
+    "ground_truth_category": "garbage",
+    "ground_truth_severity": "high",
+    "is_synthetic": false
+  },
+  {
+    "filename": "sample_synthetic_04.jpg",
+    "claimed_category": "pothole",
+    "ground_truth_category": "other",
+    "ground_truth_severity": "low",
+    "is_synthetic": true
+  }
+]

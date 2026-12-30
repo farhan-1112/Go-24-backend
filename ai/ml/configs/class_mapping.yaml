@@ -1,0 +1,50 @@
+# Deterministic mapping from raw folder labels to Go-24 target taxonomy.
+# Target classes match backend/app/services/ai/base.py: ["pothole", "garbage", "other"].
+# Severity is intentionally disabled ("pending") per Phase 0 decision (no severity labels in raw data).
+
+labels:
+  - pothole
+  - garbage
+  - other
+
+folder_to_target:
+  "pothole": "pothole"
+  "broken road": "pothole"
+  "road crack": "pothole"
+  "garbage dump": "garbage"
+  "garbage": "garbage"
+  "other": "other"
+  "negative": "other"
+  "unrelated": "other"
+
+# Known off-topic/blank noise identified in Go-24 dataset/ contact sheets.
+# Setting drop_known_noise: true excludes clear web-scrape contaminants (bikes, book/album/game covers, 1x1 blank px).
+# Never modifies raw dataset files on disk.
+exclude_rel_paths:
+  - "Go-24 dataset/train/broken road/000068.png"   # 1x1 white pixel
+  - "Go-24 dataset/train/broken road/000019.jpg"   # Book cover
+  - "Go-24 dataset/train/broken road/000030.jpg"   # YouTube thumbnail
+  - "Go-24 dataset/validation/broken road/000031.jpg"  # Bicycle
+  - "Go-24 dataset/validation/broken road/000041.jpg"  # Video game art
+  - "Go-24 dataset/train/broken road/000043.png"   # Movie/book poster
+  - "Go-24 dataset/train/broken road/000061.jpg"   # Bicycle
+  - "Go-24 dataset/train/broken road/000070.jpg"   # Video game cover
+  - "Go-24 dataset/train/broken road/000071.png"   # Singer / music video or quote graphic
+  - "Go-24 dataset/train/broken road/000072.jpg"   # Off-topic stock image
+  - "Go-24 dataset/train/broken road/000113.jpg"   # Text quote card
+  - "Go-24 dataset/train/broken road/000114.jpg"   # Book cover
+  - "Go-24 dataset/validation/broken road/000129.jpg"  # Text quote card
+  - "Go-24 dataset/validation/broken road/000137.jpg"  # B&W vector icon
+  - "Go-24 dataset/train/broken road/000190.jpg"   # Street warning sign
+  - "Go-24 dataset/train/broken road/000192.jpg"   # Vector graphic
+  - "Go-24 dataset/train/broken road/000208.jpg"   # Brick wall
+  - "Go-24 dataset/validation/broken road/000228.jpg"  # Toy cartoon illustration
+  - "Go-24 dataset/train/pothole/000022.jpg"       # How-to infographic diagram
+  - "Go-24 dataset/train/pothole/000155.png"       # Silhouette map diagram
+  - "Go-24 dataset/validation/road crack/000064.jpg"   # Asphalt infographic
+  - "Go-24 dataset/train/garbage dump/000008.png"  # Camouflage figure
+  - "Go-24 dataset/train/garbage dump/000033.jpg"  # Cartoon illustration
+
+provenance:
+  default_source: "Go-24 dataset (user-supplied scraped archive)"
+  default_license: "UNSPECIFIED — prototype / local non-redistributable experimentation only (contains Dreamstime/Alamy/Shutterstock watermarks)"
