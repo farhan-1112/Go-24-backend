@@ -374,14 +374,16 @@ class AuthService:
             expires_at=expires_at,
         )
 
-        # 5. Set httpOnly, Secure (in prod), SameSite=Lax cookie scoped to /api/v1/auth
+        # 5. Set httpOnly cookie scoped to /api/v1/auth
+        # Cross-site HTTPS deployments (Vercel <-> Render) require SameSite=None; Secure=True
+        cookie_samesite = "lax" if settings.is_dev else "none"
         response.set_cookie(
             key="refresh_token",
             value=raw_refresh,
             max_age=settings.JWT_REFRESH_TTL_DAYS * 86400,
             httponly=True,
             secure=not settings.is_dev,
-            samesite="lax",
+            samesite=cookie_samesite,
             path="/api/v1/auth",
         )
 
@@ -447,13 +449,14 @@ class AuthService:
             expires_at=new_expires_at,
         )
 
+        cookie_samesite = "lax" if settings.is_dev else "none"
         response.set_cookie(
             key="refresh_token",
             value=new_raw_refresh,
             max_age=settings.JWT_REFRESH_TTL_DAYS * 86400,
             httponly=True,
             secure=not settings.is_dev,
-            samesite="lax",
+            samesite=cookie_samesite,
             path="/api/v1/auth",
         )
 

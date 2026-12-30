@@ -62,14 +62,19 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    # CORS configuration
-    origins = [settings.FRONTEND_ORIGIN]
+    # CORS configuration (supports comma-separated FRONTEND_ORIGIN and strips trailing slashes)
+    origins = [
+        o.strip().rstrip("/")
+        for o in str(settings.FRONTEND_ORIGIN or "").split(",")
+        if o.strip()
+    ]
     if settings.is_dev:
         origins.extend(["http://localhost:3000", "http://127.0.0.1:5173", "http://127.0.0.1:3000"])
 
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
+        allow_origin_regex=r"^https://go-24-frontend[a-z0-9-]*\.vercel\.app$",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
