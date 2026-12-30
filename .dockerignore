@@ -13,15 +13,15 @@ __pycache__
 .venv
 venv
 
-# Not needed inside production Docker image
-tests
-docs
-scripts
-eval
-storage
-storage_legacy
-data
-logs
+# Not needed inside production Docker image (root-anchored so app/services/storage/ is kept!)
+/tests
+/docs
+/scripts
+/eval
+/storage
+/storage_legacy
+/data
+/logs
 *.log
 ai/datasets
 ai/improvement

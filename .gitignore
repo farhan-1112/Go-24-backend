@@ -14,11 +14,11 @@ venv/
 .mypy_cache/
 .cache/
 
-# Local runtime uploads / mutable storage
-storage/
-storage_legacy/
-data/
-logs/
+# Local runtime uploads / mutable storage (root-only so app/services/storage/ is tracked!)
+/storage/
+/storage_legacy/
+/data/
+/logs/
 *.log
 
 # Large training datasets, nested repos & old experiments (keep only active runtime models!)
